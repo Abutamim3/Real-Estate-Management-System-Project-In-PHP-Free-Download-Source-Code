@@ -2,10 +2,10 @@
 include_once "connection.php";
 
 if(isset($_POST['submit'])){
-	$search_value = $_POST['search'];
-	$delivery_type = $_POST['delivery_type'];
-	$search_price = $_POST['search_price'];
-	$property_type = $_POST['property_type'];
+	$search_value = mysqli_real_escape_string($con, $_POST['search']);
+	$delivery_type = mysqli_real_escape_string($con, $_POST['delivery_type']);
+	$search_price = mysqli_real_escape_string($con, $_POST['search_price']);
+	$property_type = mysqli_real_escape_string($con, $_POST['property_type']);
 
 	if(empty($search_value) or empty($search_price) or empty($delivery_type) or empty($property_type)){
 		header ("Location: index.php");
