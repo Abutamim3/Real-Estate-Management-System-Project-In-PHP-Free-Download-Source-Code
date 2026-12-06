@@ -2,7 +2,7 @@
 include_once "connection.php";
 
 if(isset($_GET['id'])){
-	$pageid = $_GET['id'];
+	$pageid = (int) $_GET['id'];
 }
 
 $query = "select * from properties, agent where properties.property_id = '$pageid' and properties.agent_id = agent.agent_id";
